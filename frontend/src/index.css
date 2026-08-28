@@ -1,0 +1,102 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/*
+  Theme variables
+  ----------------
+  Dark is the default (:root) and matches the original hand-tuned palette
+  exactly (ink-950 / ink-900 hex values carried over verbatim as RGB triples,
+  and the slate-* values below are Tailwind's own default slate scale). The
+  ".light" class, toggled on <html> by ThemeContext, overrides the same
+  variables. Every component keeps using ordinary utility classes like
+  bg-canvas, bg-surface, bg-overlay/10, text-slate-400 — nothing in the
+  components themselves needs to know which theme is active.
+*/
+:root {
+  --color-canvas: 11 15 20;      /* ink-950 #0b0f14 */
+  --color-surface: 17 24 38;     /* ink-900 #111826 */
+  --color-overlay: 255 255 255;  /* white, translucent hairlines/hover states */
+
+  --slate-50: 248 250 252;
+  --slate-100: 241 245 249;
+  --slate-200: 226 232 240;
+  --slate-300: 203 213 225;
+  --slate-400: 148 163 184;
+  --slate-500: 100 116 139;
+  --slate-600: 71 85 105;
+  --slate-700: 51 65 85;
+  --slate-800: 30 41 59;
+  --slate-900: 15 23 42;
+  --slate-950: 2 6 23;
+}
+
+.light {
+  --color-canvas: 248 250 252;   /* slate-50 */
+  --color-surface: 255 255 255;  /* white panels */
+  --color-overlay: 15 23 42;     /* dark tint for hairlines/hover states */
+
+  /* Each shade maps to the dark-mode value one step further down the scale,
+     so the prominence ordering (50 = most prominent, 600 = faintest) stays
+     correct in both themes — just inverted in brightness direction. */
+  --slate-50: 15 23 42;
+  --slate-100: 30 41 59;
+  --slate-200: 51 65 85;
+  --slate-300: 71 85 105;
+  --slate-400: 100 116 139;
+  --slate-500: 148 163 184;
+  --slate-600: 203 213 225;
+  --slate-700: 226 232 240;
+  --slate-800: 241 245 249;
+  --slate-900: 248 250 252;
+  --slate-950: 255 255 255;
+}
+
+@layer base {
+  html {
+    @apply scroll-smooth;
+  }
+  body {
+    @apply bg-canvas text-slate-200 font-body antialiased transition-colors duration-200;
+    background-image:
+      radial-gradient(circle at 15% 0%, rgba(34, 197, 143, 0.08), transparent 40%),
+      radial-gradient(circle at 85% 20%, rgba(79, 178, 240, 0.06), transparent 35%);
+    background-attachment: fixed;
+  }
+  h1, h2, h3, h4 {
+    @apply font-display text-slate-50;
+  }
+  ::selection {
+    @apply bg-signal-500/30 text-white;
+  }
+  *:focus-visible {
+    @apply outline-none ring-2 ring-signal-400 ring-offset-2 ring-offset-canvas;
+  }
+}
+
+@layer components {
+  .panel {
+    @apply bg-surface/80 border border-overlay/5 rounded-xl shadow-panel backdrop-blur-sm;
+  }
+  .input-field {
+    @apply w-full rounded-lg bg-canvas/60 border border-overlay/10 px-3.5 py-2.5 text-sm text-slate-100
+      placeholder:text-slate-500 focus:border-signal-500/60 focus:ring-1 focus:ring-signal-500/40
+      transition-colors outline-none;
+  }
+  .label {
+    @apply block text-xs font-medium uppercase tracking-wider text-slate-400 mb-1.5;
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-signal-500 px-4 py-2.5
+      text-sm font-semibold text-ink-950 hover:bg-signal-400 active:bg-signal-600
+      transition-colors disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-overlay/5 border border-overlay/10 px-4 py-2.5
+      text-sm font-semibold text-slate-200 hover:bg-overlay/10 transition-colors
+      disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .badge {
+    @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold;
+  }
+}
